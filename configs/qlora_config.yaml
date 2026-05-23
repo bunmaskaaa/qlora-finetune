@@ -1,0 +1,29 @@
+model_id: "mistralai/Mistral-7B-Instruct-v0.2"
+output_dir: "outputs"
+mlflow_uri: "mlruns"
+mlflow_experiment: "qlora-pubmedqa"
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  num_epochs: 3
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  max_seq_length: 512
+
+hub:
+  repo_id: "YOUR_HF_USERNAME/mistral-7b-pubmedqa-qlora"
+  private: false
